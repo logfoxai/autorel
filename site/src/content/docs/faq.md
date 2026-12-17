@@ -136,4 +136,4 @@ commitTypes:
   - {type: 'custom', title: 'Custom Changes', release: 'major'}  # Your custom type
 ```
 
-See the [default configuration](/src/defaults.ts) for the complete list and [Configuration Options](../docs/configuration-options.md) for details.
+See the [default configuration](../../../../src/defaults.ts) for the complete list and [Configuration Options](./configuration.md) for details.

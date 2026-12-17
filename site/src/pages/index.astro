@@ -1,0 +1,82 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+
+const files = [
+    {
+        id: 'cli',
+        label: 'npx',
+        lang: 'bash',
+        code: `npx autorel@^2 --dry-run --verbose
+npx autorel@^2 --publish
+`,
+    },
+    {
+        id: 'yaml',
+        label: '.autorel.yaml',
+        lang: 'yaml',
+        code: `branches:
+  - {name: main}
+  - {name: next, preRelease: next}
+publish: true
+`,
+    },
+];
+---
+
+<SplashPage
+    title="autorel — releases from conventional commits"
+    description="Bump semver from Conventional Commits, cut a GitHub release, and publish. Rolls back if a step fails."
+>
+    <SplashHero meta={['Conventional Commits', 'SemVer', 'MIT']}>
+        The version is already in the commits
+        <Fragment slot="lead">
+            Autorel reads Conventional Commits, bumps semver, tags a GitHub release, and can publish
+            to npm. If a step fails, it rolls back.
+        </Fragment>
+        <Fragment slot="actions">
+            <LinkButton
+                href="/getting-started/"
+                variant="primary"
+                icon="right-arrow"
+                class="sl-link-button--forward"
+            >
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/autorel" variant="secondary" icon="github">
+                GitHub
+            </LinkButton>
+        </Fragment>
+    </SplashHero>
+
+    <div class="splash-home">
+        <section class="splash__code">
+            <h2>Dry run, then publish</h2>
+            <p>
+                <code>npx autorel@^2</code> stays on this major. CLI flags override
+                <code>.autorel.yaml</code>.
+            </p>
+            <CodeTabs files={files} defaultId="cli" label="Command and config" />
+        </section>
+
+        <section class="splash__prose">
+            <h2>What a release does</h2>
+            <p>
+                Since the last tag, autorel classifies commits, picks the bump, runs your pre-release
+                commands, then tags, publishes, and runs <code>--run</code>. Nothing to release is a
+                successful exit. See <a href="/how-it-works/">How it works</a>.
+            </p>
+        </section>
+
+        <section class="splash__prose">
+            <h2>GitHub Actions</h2>
+            <p>
+                Trusted publishing uses OIDC, so the workflow does not need an npm token in the repo.
+                The job needs permission to create the tag. See <a href="/github-actions/">GitHub Actions</a>
+                and <a href="/authentication/">Authentication</a>.
+            </p>
+        </section>
+    </div>
+</SplashPage>

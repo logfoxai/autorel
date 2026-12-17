@@ -1,4 +1,4 @@
-## Configuration Options
+# Configuration
 
 This document provides a complete reference for all autorel configuration options.
 
@@ -18,8 +18,8 @@ Autorel can be configured in three ways:
 
 ### Quick Links
 
-- [Sample YAML configuration](../README.md#example-usage) - See the Configuration Options section
-- [Using autorel as a library](../README.md#using-as-a-library)
+- [Sample YAML configuration](./example-usage.md) - See the Configuration Options section
+- [Using autorel as a library](./library.md)
 
 ---
 - [publish](#publish)
@@ -203,7 +203,7 @@ The title to use for the breaking changes section in the release notes.
 
 The commit types to use for both the release notes and version bumping.
 
-For example, in the [default configuration](/src/defaults.ts), the following commits would result in:
+For example, in the [default configuration](../../../../src/defaults.ts), the following commits would result in:
 
 - `feat`: `minor`
 - `fix`: `patch`
@@ -213,7 +213,7 @@ For example, in the [default configuration](/src/defaults.ts), the following com
 And all other commit types will result in no release.
 
 - Argument: `commitTypes: CommitType[]`
-- Defaults: [/src/defaults.ts](/src/defaults.ts)
+- Defaults: [src/defaults.ts](../../../../src/defaults.ts)
 
 ### branches (YAML/library only)
 
