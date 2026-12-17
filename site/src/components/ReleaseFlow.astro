@@ -31,44 +31,41 @@
                 <span class="release-flow__ver">Nothing to release</span>
             </li>
         </ol>
-        <ol class="release-flow__track">
-            <li>
-                <span class="release-flow__n">1</span>
-                <strong>Read commits</strong>
-                <span>Since the last tag.</span>
-            </li>
-            <li>
-                <span class="release-flow__n">2</span>
-                <strong>Choose the bump</strong>
-                <span><code>fix:</code> <code>feat:</code> <code>feat!:</code></span>
-            </li>
-            <li>
-                <span class="release-flow__n">3</span>
-                <strong>preRun</strong>
-                <span>Tests and the build.</span>
-            </li>
-            <li>
-                <span class="release-flow__n">4</span>
-                <strong>Tag and release</strong>
-                <span>Git tag and changelog.</span>
-            </li>
-            <li>
-                <span class="release-flow__n">5</span>
-                <strong>Publish</strong>
-                <span>npm with <code>--publish</code>.</span>
-            </li>
-            <li>
-                <span class="release-flow__n">6</span>
-                <strong>Your command</strong>
-                <span><code>NEXT_VERSION</code> is set.</span>
-            </li>
-        </ol>
-        <p class="release-flow__fail">
-            <strong>A step fails.</strong> Stop. Roll back the tag, the GitHub release, and the npm publish.
-        </p>
     </div>
+    <ol class="release-flow__steps">
+        <li>
+            <span class="release-flow__n">1</span>
+            <strong>Read commits</strong>
+            <span>Since the last tag.</span>
+        </li>
+        <li>
+            <span class="release-flow__n">2</span>
+            <strong>Choose the bump</strong>
+            <span>The highest commit wins.</span>
+        </li>
+        <li>
+            <span class="release-flow__n">3</span>
+            <strong>preRun</strong>
+            <span>Tests and the build.</span>
+        </li>
+        <li>
+            <span class="release-flow__n">4</span>
+            <strong>Tag and release</strong>
+            <span>Git tag and changelog.</span>
+        </li>
+        <li>
+            <span class="release-flow__n">5</span>
+            <strong>Publish</strong>
+            <span>npm, with <code>--publish</code>.</span>
+        </li>
+        <li>
+            <span class="release-flow__n">6</span>
+            <strong>Your command</strong>
+            <span><code>NEXT_VERSION</code> is set.</span>
+        </li>
+    </ol>
     <p>
-        Exit 0 when there is nothing to release. The full order, including <code>package.json</code> restore, is on <a href="/how-it-works/">How it works</a>.
+        A step fails, and autorel stops. It rolls back the tag, the GitHub release, and the npm publish. Exit 0 when there is nothing to release. The full order, including <code>package.json</code> restore, is on <a href="/how-it-works/">How it works</a>.
     </p>
 </section>
 
@@ -96,7 +93,7 @@
     }
 
     .splash-page .splash-home .release-flow__map,
-    .splash-page .splash-home .release-flow__track {
+    .splash-page .splash-home .release-flow__steps {
         list-style: none;
         margin: 0;
         padding: 0;
@@ -149,79 +146,51 @@
         font-weight: 500;
     }
 
-    .splash-page .release-flow__track {
-        position: relative;
+    .splash-page .splash-home .splash__prose.release-flow > .release-flow__steps {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 0.35rem 0.5rem;
-        padding: 1rem 0.7rem 0.85rem;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.15rem 2rem;
+        margin-top: 1.35rem;
     }
 
-    .splash-page .release-flow__track::before {
-        content: '';
-        position: absolute;
-        z-index: 0;
-        top: 1.62rem;
-        left: 8%;
-        right: 8%;
-        height: 1px;
-        background: var(--docs-code-border, var(--sl-color-hairline));
-    }
-
-    .splash-page .release-flow__track li {
-        position: relative;
-        z-index: 1;
-        min-width: 0;
-        text-align: center;
+    .splash-page .release-flow__steps li {
+        display: grid;
+        grid-template-columns: 1.6rem minmax(0, 1fr);
+        column-gap: 0.7rem;
+        align-items: baseline;
     }
 
     .splash-page .release-flow__n {
+        grid-row: 1 / span 2;
+        align-self: start;
+        margin-top: 0.12rem;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 1.35rem;
-        height: 1.35rem;
+        width: 1.6rem;
+        height: 1.6rem;
         border-radius: 999px;
         border: 1px solid var(--docs-primary-bg);
-        background: var(--docs-bg, var(--sl-color-bg));
         color: var(--docs-primary-bg);
         font-family: var(--sl-font-mono, ui-monospace, monospace);
-        font-size: 0.72rem;
+        font-size: 0.78rem;
         font-weight: 600;
         line-height: 1;
     }
 
-    .splash-page .release-flow__track strong {
-        display: block;
-        margin-top: 0.45rem;
+    .splash-page .release-flow__steps strong {
         color: var(--cs-ink);
         font-family: var(--cs-font-heading, var(--sl-font));
-        font-size: 0.82rem;
+        font-size: 0.98rem;
         font-weight: 600;
         letter-spacing: -0.02em;
-        line-height: 1.25;
+        line-height: 1.3;
     }
 
-    .splash-page .release-flow__track li > span:last-child {
-        display: block;
-        margin-top: 0.2rem;
-        color: var(--cs-muted);
-        font-size: 0.72rem;
-        line-height: 1.35;
-    }
-
-    .splash-page .release-flow__fail {
-        margin: 0;
-        padding: 0.75rem 0.95rem 0.85rem;
-        border-top: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+    .splash-page .release-flow__steps li > span:last-child {
         color: var(--cs-muted);
         font-size: 0.88rem;
         line-height: 1.45;
-    }
-
-    .splash-page .release-flow__fail strong {
-        color: var(--cs-ink);
-        font-weight: 600;
     }
 
     @media (max-width: 720px) {
@@ -239,39 +208,9 @@
             text-align: start;
         }
 
-        .splash-page .release-flow__track {
+        .splash-page .splash-home .splash__prose.release-flow > .release-flow__steps {
             grid-template-columns: 1fr;
-            gap: 0.85rem;
-            padding-inline: 0.95rem;
-        }
-
-        .splash-page .release-flow__track::before {
-            top: 0.7rem;
-            bottom: 0.7rem;
-            left: 1.55rem;
-            right: auto;
-            width: 1px;
-            height: auto;
-        }
-
-        .splash-page .release-flow__track li {
-            display: grid;
-            grid-template-columns: 1.35rem minmax(0, 1fr);
-            column-gap: 0.7rem;
-            text-align: start;
-        }
-
-        .splash-page .release-flow__n {
-            grid-row: 1 / span 2;
-        }
-
-        .splash-page .release-flow__track strong,
-        .splash-page .release-flow__track li > span:last-child {
-            grid-column: 2;
-        }
-
-        .splash-page .release-flow__track strong {
-            margin-top: 0;
+            gap: 0.95rem;
         }
     }
 </style>
