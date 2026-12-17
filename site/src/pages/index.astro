@@ -45,8 +45,7 @@ run: |
         Automated versioning and publishing
         <Fragment slot="lead">
             Autorel reads Conventional Commits, picks the next version, writes the changelog, and
-            publishes the package. Similar to semantic-release or release-please, but faster, more
-            reliable, and easier to use.
+            publishes the package.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -64,6 +63,8 @@ run: |
     </SplashHero>
 
     <div class="splash-home">
+        <ReleasePoints />
+
         <ReleaseFlow />
 
         <section class="splash__code">
@@ -74,6 +75,14 @@ run: |
             <CodeTabs files={files} defaultId="cli" label="Command and config" />
         </section>
 
-        <ReleasePoints />
+        <section class="splash__prose">
+            <h2>A replacement for semantic-release</h2>
+            <p>
+                semantic-release is complex and difficult to set up. Common plugins pull in 500+ dependencies, which slows installs and the release, and leaves a large security surface. It is untyped, and <a href="https://mistakeproofing.com/applying-mistake-proofing-to-software/">not defensive enough</a>: validation is thin, and errors are hard to trace.
+            </p>
+            <p>
+                Autorel checks configuration with <a href="https://github.com/logfoxai/runtyp">runtyp</a> before a tag is written. The check is defensive, and the errors are user-friendly. More is in <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
+            </p>
+        </section>
     </div>
 </SplashPage>

@@ -1,16 +1,23 @@
+---
+import {Icon} from '@astrojs/starlight/components';
+---
+
 <section class="splash__prose release-points" aria-label="Why autorel">
     <ul>
         <li>
+            <Icon name="list-format" size="1.4rem" />
             <h2>Conventional Commits and SemVer</h2>
-            <p>Compliant out of the box, including <code>!</code> for breaking changes. The version comes from the commits, not from a hand-edited <code>package.json</code>.</p>
+            <p>The version comes from the commits, including <code>!</code> for a breaking change.</p>
         </li>
         <li>
+            <Icon name="padlock" size="1.4rem" />
             <h2>Safe and reliable</h2>
-            <p>Automatic rollback when a step fails. Configuration is validated before anything is tagged. The suite covers the release transaction.</p>
+            <p>A failed step rolls back. Configuration is checked before a tag is written.</p>
         </li>
         <li>
+            <Icon name="rocket" size="1.4rem" />
             <h2>Fast and lightweight</h2>
-            <p>Few dependencies, and the work runs concurrently. No separate release service to install. GitHub Actions and npm are built in. Other platforms use <code>--run</code>.</p>
+            <p>Few dependencies, and the work runs concurrently. GitHub Actions and npm are built in.</p>
         </li>
     </ul>
     <p>
@@ -23,7 +30,7 @@
         list-style: none;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.85rem;
+        gap: 1.15rem;
         margin: 0;
         padding: 0;
         color: inherit;
@@ -31,10 +38,15 @@
 
     .splash-page .release-points li {
         min-width: 0;
-        padding: 1rem 1rem 1.05rem;
+        padding: 1.2rem 1.2rem 1.3rem;
         border: 1px solid var(--docs-code-border, var(--sl-color-hairline));
-        border-top: 2px solid var(--docs-primary-bg);
         border-radius: 0.55rem;
+    }
+
+    .splash-page .release-points li svg {
+        display: block;
+        margin-bottom: 0.85rem;
+        color: var(--docs-primary-bg);
     }
 
     .splash-page .release-points h2 {
@@ -45,7 +57,7 @@
     }
 
     .splash-page .release-points li p {
-        margin: 0.55rem 0 0;
+        margin: 0.45rem 0 0;
         color: var(--cs-muted);
         font-size: 0.92rem;
         line-height: 1.55;
