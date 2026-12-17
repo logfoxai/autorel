@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ink { color: #10131a; }
+    @media (prefers-color-scheme: dark) { .ink { color: #f4f6fb; } }
+  </style>
+  <mask id="autorel-cut">
+    <rect width="64" height="64" fill="#fff"/>
+    <path fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M20 31L32 19L44 31M20 45L32 33L44 45"/>
+  </mask>
+  <circle class="ink" mask="url(#autorel-cut)" cx="32" cy="32" r="28" fill="currentColor"/>
+</svg>

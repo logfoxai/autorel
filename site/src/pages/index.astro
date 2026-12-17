@@ -1,0 +1,79 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+import ReleaseFlow from '../components/ReleaseFlow.astro';
+import ReleasePoints from '../components/ReleasePoints.astro';
+
+const files = [
+    {
+        id: 'cli',
+        label: 'npx',
+        lang: 'bash',
+        code: `npx autorel@^2 --pre-release alpha --publish --run 'echo "Next version is \${NEXT_VERSION}"'
+`,
+    },
+    {
+        id: 'dry',
+        label: 'dry run',
+        lang: 'bash',
+        code: `npx autorel@^2 --dry-run --verbose
+npx autorel@^2 --publish
+`,
+    },
+    {
+        id: 'yaml',
+        label: '.autorel.yaml',
+        lang: 'yaml',
+        code: `branches:
+  - {name: main}
+  - {name: next, preRelease: next}
+publish: true
+run: |
+  echo "\${NEXT_VERSION}" >> versions.txt
+`,
+    },
+];
+---
+
+<SplashPage
+    title="autorel — automated versioning and publishing"
+    description="Fully automated versioning and package publishing from Conventional Commits. Autorel picks the next version, writes the changelog, and publishes."
+>
+    <SplashHero meta={['Conventional Commits', 'SemVer', 'MIT']}>
+        Automated versioning and publishing
+        <Fragment slot="lead">
+            Autorel reads Conventional Commits, picks the next version, writes the changelog, and
+            publishes the package. Similar to semantic-release or release-please, but faster, more
+            reliable, and easier to use.
+        </Fragment>
+        <Fragment slot="actions">
+            <LinkButton
+                href="/getting-started/"
+                variant="primary"
+                icon="right-arrow"
+                class="sl-link-button--forward"
+            >
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/autorel" variant="secondary" icon="github">
+                GitHub
+            </LinkButton>
+        </Fragment>
+    </SplashHero>
+
+    <div class="splash-home">
+        <ReleaseFlow />
+
+        <section class="splash__code">
+            <h2>Dry run, then publish</h2>
+            <p>
+                <code>npx autorel@^2</code> stays on this major. It follows <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a> and <a href="https://semver.org/">Semantic Versioning</a>, and <code>NEXT_VERSION</code> is available to your scripts. CLI flags override <code>.autorel.yaml</code>.
+            </p>
+            <CodeTabs files={files} defaultId="cli" label="Command and config" />
+        </section>
+
+        <ReleasePoints />
+    </div>
+</SplashPage>

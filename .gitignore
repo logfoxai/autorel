@@ -1,6 +1,10 @@
 .idea
+.vscode/*
+!.vscode/settings.json
 .DS_Store
 node_modules
 dist
 .nyc_output
 coverage
+site/docs-site
+site/.astro

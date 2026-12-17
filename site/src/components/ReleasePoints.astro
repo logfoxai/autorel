@@ -1,0 +1,59 @@
+<section class="splash__prose release-points" aria-label="Why autorel">
+    <ul>
+        <li>
+            <h2>Conventional Commits and SemVer</h2>
+            <p>Compliant out of the box, including <code>!</code> for breaking changes. The version comes from the commits, not from a hand-edited <code>package.json</code>.</p>
+        </li>
+        <li>
+            <h2>Safe and reliable</h2>
+            <p>Automatic rollback when a step fails. Configuration is validated before anything is tagged. The suite covers the release transaction.</p>
+        </li>
+        <li>
+            <h2>Fast and lightweight</h2>
+            <p>Few dependencies, and the work runs concurrently. No separate release service to install. GitHub Actions and npm are built in. Other platforms use <code>--run</code>.</p>
+        </li>
+    </ul>
+    <p>
+        See <a href="/github-actions/">GitHub Actions</a> and <a href="/authentication/">Authentication</a>.
+    </p>
+</section>
+
+<style is:global>
+    .splash-page .splash-home .splash__prose.release-points > ul {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+    }
+
+    .splash-page .release-points li {
+        min-width: 0;
+        padding: 1rem 1rem 1.05rem;
+        border: 1px solid var(--docs-code-border, var(--sl-color-hairline));
+        border-top: 2px solid var(--docs-primary-bg);
+        border-radius: 0.55rem;
+    }
+
+    .splash-page .release-points h2 {
+        margin: 0;
+        font-size: 1.02rem;
+        letter-spacing: -0.03em;
+        line-height: 1.3;
+    }
+
+    .splash-page .release-points li p {
+        margin: 0.55rem 0 0;
+        color: var(--cs-muted);
+        font-size: 0.92rem;
+        line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+        .splash-page .splash-home .splash__prose.release-points > ul {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
