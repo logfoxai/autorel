@@ -65,6 +65,16 @@ run: |
     <div class="splash-home">
         <ReleasePoints />
 
+        <ReleaseFlow />
+
+        <section class="splash__code">
+            <h2>Dry run, then publish</h2>
+            <p>
+                <code>npx autorel@^2</code> stays on this major. It follows <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a> and <a href="https://semver.org/">Semantic Versioning</a>, and <code>NEXT_VERSION</code> is available to your scripts. CLI flags override <code>.autorel.yaml</code>.
+            </p>
+            <CodeTabs files={files} defaultId="cli" label="Command and config" />
+        </section>
+
         <section class="splash__prose">
             <h2>semantic-release is the wrong tool</h2>
             <p>
@@ -82,16 +92,6 @@ run: |
             <p>
                 Autorel does that release with three dependencies. Conventional Commits and SemVer are the default, including <code>!</code> for a breaking change. Commit types live in <code>.autorel.yaml</code>, and configuration is checked before a tag is written. The comparison is in the <a href="/faq/">FAQ</a>. The story is <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
             </p>
-        </section>
-
-        <ReleaseFlow />
-
-        <section class="splash__code">
-            <h2>Dry run, then publish</h2>
-            <p>
-                <code>npx autorel@^2</code> stays on this major. It follows <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a> and <a href="https://semver.org/">Semantic Versioning</a>, and <code>NEXT_VERSION</code> is available to your scripts. CLI flags override <code>.autorel.yaml</code>.
-            </p>
-            <CodeTabs files={files} defaultId="cli" label="Command and config" />
         </section>
     </div>
 </SplashPage>
