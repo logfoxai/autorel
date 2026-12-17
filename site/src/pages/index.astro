@@ -78,10 +78,10 @@ run: |
         <section class="splash__prose">
             <h2>A replacement for semantic-release</h2>
             <p>
-                semantic-release is complex and difficult to set up. It is untyped, and <a href="https://mistakeproofing.com/applying-mistake-proofing-to-software/">not defensive enough</a>: validation is thin, and errors are hard to trace.
+                semantic-release is complex and difficult to set up. Common plugins pull in 500+ dependencies, which slows installs and the release, and leaves a large security surface. It is untyped, and <a href="https://mistakeproofing.com/applying-mistake-proofing-to-software/">not defensive enough</a>: validation is thin, and errors are hard to trace.
             </p>
             <p>
-                Autorel is written in TypeScript. It checks the configuration before a tag is written and stops with an error that names the problem. More is in <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
+                Autorel checks configuration with <a href="https://github.com/logfoxai/runtyp">runtyp</a> before a tag is written. The check is defensive, and the errors are user-friendly. More is in <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
             </p>
         </section>
     </div>
