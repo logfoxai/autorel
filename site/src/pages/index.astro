@@ -4,6 +4,7 @@ import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
 import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
 import ReleaseFlow from '../components/ReleaseFlow.astro';
+import ReleasePoints from '../components/ReleasePoints.astro';
 
 const files = [
     {
@@ -73,32 +74,6 @@ run: |
             <CodeTabs files={files} defaultId="cli" label="Command and config" />
         </section>
 
-        <section class="splash__prose">
-            <h2>Conventional Commits and SemVer</h2>
-            <ul>
-                <li>Compliant with Conventional Commits and SemVer, including <code>!</code> for breaking changes.</li>
-            </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Safe and reliable</h2>
-            <ul>
-                <li>Automatic rollback when a step fails.</li>
-                <li>No maze of config. Validation tells you when something is wrong.</li>
-                <li>Excellent test coverage.</li>
-            </ul>
-        </section>
-
-        <section class="splash__prose">
-            <h2>Fast and lightweight</h2>
-            <ul>
-                <li>Few dependencies, and the work runs concurrently.</li>
-                <li>Written in TypeScript, with the tests to match.</li>
-                <li>No separate release service to install.</li>
-            </ul>
-            <p>
-                Built for GitHub Actions and npm. Other platforms use the same <code>--run</code> hook. See <a href="/github-actions/">GitHub Actions</a> and <a href="/authentication/">Authentication</a>.
-            </p>
-        </section>
+        <ReleasePoints />
     </div>
 </SplashPage>
