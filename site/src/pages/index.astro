@@ -45,8 +45,7 @@ run: |
         Automated versioning and publishing
         <Fragment slot="lead">
             Autorel reads Conventional Commits, picks the next version, writes the changelog, and
-            publishes the package. Similar to semantic-release or release-please, but faster, more
-            reliable, and easier to use.
+            publishes the package.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -65,6 +64,19 @@ run: |
 
     <div class="splash-home">
         <ReleasePoints />
+
+        <section class="splash__prose">
+            <h2>In place of semantic-release</h2>
+            <p>
+                semantic-release and release-please both turn commits into a version, a changelog, and a publish. semantic-release was the one we ran for years, and the reason autorel exists. It is complex, slow to install, and easy to configure wrong. Common plugins pull in hundreds of dependencies, and Conventional Commits is not how it behaves until those plugins are wired up.
+            </p>
+            <p>
+                Autorel does that release with three dependencies. Conventional Commits and SemVer are the default, including <code>!</code> for a breaking change. Commit types live in <code>.autorel.yaml</code>. Configuration is checked before a tag is written.
+            </p>
+            <p>
+                The comparison is in the <a href="/faq/">FAQ</a>. The story is <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
+            </p>
+        </section>
 
         <ReleaseFlow />
 
