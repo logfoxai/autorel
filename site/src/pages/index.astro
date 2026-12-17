@@ -78,19 +78,10 @@ run: |
         <section class="splash__prose">
             <h2>A replacement for semantic-release</h2>
             <p>
-                Configuring semantic-release properly is hard, and getting it wrong is easy. The learning curve is steep, the docs are spread across plugins, and the defaults are confusing or missing. It does little validation before it acts.
+                semantic-release is complex and difficult to set up. It is untyped, and <a href="https://mistakeproofing.com/applying-mistake-proofing-to-software/">not defensive enough</a>: validation is thin, and errors are hard to trace.
             </p>
             <p>
-                A wrong setting still ships. It will tag, publish, and push a release you never intended, and it will do that at speed. A bad automated release is an expensive mistake.
-            </p>
-            <p>
-                Conventional Commits is not how it behaves on its own. Getting there takes more plugins, and those plugins mix the commit standard up with their own commit types. Changing a type means patching plugin source.
-            </p>
-            <p>
-                It is buggy. Common plugins pull in 500+ dependencies, so installs are slow, <code>node_modules</code> is huge, and the security surface is large. Builds break when those dependencies update.
-            </p>
-            <p>
-                Autorel does that release with three dependencies. Conventional Commits and SemVer are the default, including <code>!</code> for a breaking change. Commit types live in <code>.autorel.yaml</code>, and configuration is checked before a tag is written. The comparison is in the <a href="/faq/">FAQ</a>. The story is <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
+                Autorel is written in TypeScript. It checks the configuration before a tag is written and stops with an error that names the problem. More is in <a href="https://medium.com/@mhweiner/introducing-autorel-simplifying-automated-releases-5ce5255e3a24">Simplify Your Automated Releases with Autorel</a>.
             </p>
         </section>
     </div>
