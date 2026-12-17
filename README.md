@@ -4,7 +4,7 @@
     <source srcset="assets/autorel-lockup-light.svg" media="(prefers-color-scheme: light)" />
     <img src="assets/autorel-lockup-light.svg" height="56" alt="autorel" />
   </picture>
-  <h3 align="center">Releases from conventional commits.</h3>
+  <h3 align="center">Automated versioning and publishing.</h3>
   <p align="center">
     <a href="https://autorel.logfox.ai">autorel.logfox.ai</a>
   </p>

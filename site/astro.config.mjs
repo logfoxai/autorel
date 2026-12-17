@@ -8,7 +8,7 @@ export default defineConfig(
         repo: 'logfoxai/autorel',
         description:
             'Bump semver from Conventional Commits, cut a GitHub release, and publish. Rolls back if a step fails.',
-        ogImageAlt: 'autorel — releases from conventional commits',
+        ogImageAlt: 'autorel — automated versioning and publishing',
         search: {
             lead: 'Search releases, GitHub Actions, configuration, and more.',
             suggestions: ['publish', 'commits', 'github actions', 'rollback', 'config'],
