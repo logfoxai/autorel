@@ -9,6 +9,13 @@ const files = [
         id: 'cli',
         label: 'npx',
         lang: 'bash',
+        code: `npx autorel@^2 --pre-release alpha --publish --run 'echo "Next version is \${NEXT_VERSION}"'
+`,
+    },
+    {
+        id: 'dry',
+        label: 'dry run',
+        lang: 'bash',
         code: `npx autorel@^2 --dry-run --verbose
 npx autorel@^2 --publish
 `,
@@ -21,6 +28,8 @@ npx autorel@^2 --publish
   - {name: main}
   - {name: next, preRelease: next}
 publish: true
+run: |
+  echo "\${NEXT_VERSION}" >> versions.txt
 `,
     },
 ];
@@ -28,13 +37,14 @@ publish: true
 
 <SplashPage
     title="autorel — releases from conventional commits"
-    description="Bump semver from Conventional Commits, cut a GitHub release, and publish. Rolls back if a step fails."
+    description="A fast, simple, and reliable release tool. Similar to semantic-release or release-please, and easier to use. Save time, prevent broken releases, and ship with confidence."
 >
     <SplashHero meta={['Conventional Commits', 'SemVer', 'MIT']}>
         The version is already in the commits
         <Fragment slot="lead">
-            Autorel reads Conventional Commits, bumps semver, tags a GitHub release, and can publish
-            to npm. If a step fails, it rolls back.
+            Fast, simple, and reliable releases from commit messages. Similar to semantic-release
+            or release-please, but faster, more reliable, and easier to use. Save time, prevent
+            broken releases, and ship with confidence.
         </Fragment>
         <Fragment slot="actions">
             <LinkButton
@@ -55,25 +65,50 @@ publish: true
         <section class="splash__code">
             <h2>Dry run, then publish</h2>
             <p>
-                <code>npx autorel@^2</code> stays on this major. CLI flags override <code>.autorel.yaml</code>.
+                <code>npx autorel@^2</code> stays on this major. It follows <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a> and <a href="https://semver.org/">Semantic Versioning</a>, and <code>NEXT_VERSION</code> is available to your scripts. CLI flags override <code>.autorel.yaml</code>.
             </p>
             <CodeTabs files={files} defaultId="cli" label="Command and config" />
         </section>
 
         <section class="splash__prose">
             <h2>What a release does</h2>
+            <ul>
+                <li>Run pre-release tasks (tests, builds, and the rest).</li>
+                <li>Bump the version and tag from the commit messages.</li>
+                <li>Create a tagged GitHub release with changelog notes.</li>
+                <li>Publish to the package registry.</li>
+                <li>Run your own command with the new version in the environment.</li>
+            </ul>
             <p>
-                Since the last tag, autorel classifies commits, picks the bump, runs your pre-release
-                commands, then tags, publishes, and runs <code>--run</code>. Nothing to release is a
-                successful exit. See <a href="/how-it-works/">How it works</a>.
+                Nothing to release is a successful exit. See <a href="/how-it-works/">How it works</a>.
             </p>
         </section>
 
         <section class="splash__prose">
-            <h2>GitHub Actions</h2>
+            <h2>Conventional Commits and SemVer</h2>
+            <ul>
+                <li>Compliant with Conventional Commits and SemVer, including <code>!</code> for breaking changes.</li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Safe and reliable</h2>
+            <ul>
+                <li>Automatic rollback when a step fails.</li>
+                <li>No maze of config. Validation tells you when something is wrong.</li>
+                <li>Excellent test coverage.</li>
+            </ul>
+        </section>
+
+        <section class="splash__prose">
+            <h2>Fast and lightweight</h2>
+            <ul>
+                <li>Few dependencies, and the work runs concurrently.</li>
+                <li>Written in TypeScript, with the tests to match.</li>
+                <li>No separate release service to install.</li>
+            </ul>
             <p>
-                Trusted publishing uses OIDC, so the workflow does not need an npm token in the repo.
-                The job needs permission to create the tag. See <a href="/github-actions/">GitHub Actions</a> and <a href="/authentication/">Authentication</a>.
+                Built for GitHub Actions and npm. Other platforms use the same <code>--run</code> hook. See <a href="/github-actions/">GitHub Actions</a> and <a href="/authentication/">Authentication</a>.
             </p>
         </section>
     </div>

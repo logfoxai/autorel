@@ -18,7 +18,7 @@ if (!fs.existsSync(htmlPath)) {
 
 const html = fs.readFileSync(htmlPath, 'utf8');
 
-const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'The version is already in the commits', 'Dry run, then publish', 'What a release does', 'GitHub Actions', 'Conventional Commits', 'https://github.com/logfoxai/autorel', '<title>autorel — releases from conventional commits</title>', 'property="og:image" content="https://autorel.logfox.ai/og.png"', 'name="twitter:image" content="https://autorel.logfox.ai/og.png"'];
+const required = ['splash-page', 'splash-hero', 'splash-hero__headline', 'splash__code', 'splash__prose', 'splash-code-tabs', 'role="tablist"', '/getting-started/', 'The version is already in the commits', 'Dry run, then publish', 'What a release does', 'semantic-release', 'NEXT_VERSION', '--pre-release alpha', 'Safe and reliable', 'Fast and lightweight', 'Conventional Commits', 'https://github.com/logfoxai/autorel', '<title>autorel — releases from conventional commits</title>', 'property="og:image" content="https://autorel.logfox.ai/og.png"', 'name="twitter:image" content="https://autorel.logfox.ai/og.png"'];
 for (const needle of required) {
 	if (!html.includes(needle)) {
 		console.error(`assert-splash-page: index.html missing expected content: ${needle}`);

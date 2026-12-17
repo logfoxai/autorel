@@ -13,11 +13,25 @@
 [![CI](https://github.com/logfoxai/autorel/actions/workflows/ci.yml/badge.svg)](https://github.com/logfoxai/autorel/actions/workflows/ci.yml)
 [![AutoRel](https://img.shields.io/badge/%F0%9F%9A%80%20AutoRel-2D4DDE)](https://github.com/logfoxai/autorel)
 
-Autorel reads [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), bumps [semver](https://semver.org/), tags a GitHub release, and can publish to npm. If a step fails, it rolls back.
+Autorel is a fast, simple, and reliable tool for automating releases based on commit messages. Similar to `semantic-release` or `release-please`, but faster, more reliable, and easier to use. Use autorel to save time, prevent broken releases, and ship with confidence.
 
 ```bash
-npx autorel@^2 --publish
+npx autorel@^2 --pre-release alpha --publish --run 'echo "Next version is ${NEXT_VERSION}"'
 ```
+
+It follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and [Semantic Versioning](https://semver.org/) to automatically:
+
+- Run pre-release tasks (tests, builds, and the rest)
+- Bump the version and tag from the commit messages
+- Create a tagged GitHub release with changelog notes
+- Publish to the package registry
+- Run your own command with the new version in the environment
+
+**Conventional Commits and SemVer.** Compliant out of the box, including `!` for breaking changes.
+
+**Safe and reliable.** Automatic rollback when a step fails. Configuration is validated. The test suite is thorough.
+
+**Fast and lightweight.** Few dependencies, concurrent work, and no separate release service to install. Built for GitHub Actions and npm. Other platforms use the same `--run` hook.
 
 ## Quick start
 
