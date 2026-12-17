@@ -62,8 +62,8 @@ In GitHub Actions (single quotes so autorel sets the variable):
 ### Environment Variables in Scripts
 
 The `NEXT_VERSION` and `NEXT_TAG` environment variables are available in:
+- ✅ `preRun` scripts
 - ✅ `run` scripts (after release is complete, or before tag/release with `--run-before-release`)
-- ❌ `preRun` scripts (version is determined but env vars are not set until after `preRun`)
 
 **Note:** Package.json is restored to the original version before `run` scripts execute. If you need the new version in package.json for your script, use the environment variables or update package.json manually in your script.
 
