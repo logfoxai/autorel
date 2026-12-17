@@ -21,11 +21,13 @@ npx autorel@^2 --pre-release alpha --publish --run 'echo "Next version is ${NEXT
 
 It follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and [Semantic Versioning](https://semver.org/) to automatically:
 
-- Run pre-release tasks (tests, builds, and the rest)
-- Bump the version and tag from the commit messages
-- Create a tagged GitHub release with changelog notes
-- Publish to the package registry
-- Run your own command with the new version in the environment
+- Run pre-release tasks (tests, builds, etc.)
+- Bump the version and tag based on commit messages
+- Create tagged releases with changelog notes
+- Publish to package manager registry
+- Run custom scripts or commands with the new version number available as an environment variable
+
+Designed for GitHub Actions and npm, but you can use custom commands for other platforms (or contribute built-in support).
 
 ## Features
 
