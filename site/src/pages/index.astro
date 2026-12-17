@@ -3,6 +3,7 @@ import {LinkButton} from '@astrojs/starlight/components';
 import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
 import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+import ReleaseFlow from '../components/ReleaseFlow.astro';
 
 const files = [
     {
@@ -62,26 +63,14 @@ run: |
     </SplashHero>
 
     <div class="splash-home">
+        <ReleaseFlow />
+
         <section class="splash__code">
             <h2>Dry run, then publish</h2>
             <p>
                 <code>npx autorel@^2</code> stays on this major. It follows <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a> and <a href="https://semver.org/">Semantic Versioning</a>, and <code>NEXT_VERSION</code> is available to your scripts. CLI flags override <code>.autorel.yaml</code>.
             </p>
             <CodeTabs files={files} defaultId="cli" label="Command and config" />
-        </section>
-
-        <section class="splash__prose">
-            <h2>What a release does</h2>
-            <ul>
-                <li>Run pre-release tasks (tests, builds, and the rest).</li>
-                <li>Bump the version and tag from the commit messages.</li>
-                <li>Create a tagged GitHub release with changelog notes.</li>
-                <li>Publish to the package registry.</li>
-                <li>Run your own command with the new version in the environment.</li>
-            </ul>
-            <p>
-                Nothing to release is a successful exit. See <a href="/how-it-works/">How it works</a>.
-            </p>
         </section>
 
         <section class="splash__prose">
