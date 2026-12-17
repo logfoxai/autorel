@@ -68,7 +68,10 @@ run: |
         <section class="splash__prose">
             <h2>semantic-release is the wrong tool</h2>
             <p>
-                semantic-release is hard to configure properly. A working release means a steep setup and a pile of plugins, and it does little to check that configuration before it writes a tag. When the config is wrong, the release is wrong.
+                Configuring semantic-release properly is hard, and getting it wrong is easy. The learning curve is steep, the docs are spread across plugins, and the defaults are confusing or missing. It does little validation before it acts.
+            </p>
+            <p>
+                A wrong setting still ships. It will tag, publish, and push a release you never intended, and it will do that at speed. A bad automated release is an expensive mistake.
             </p>
             <p>
                 Conventional Commits is not how it behaves on its own. Getting there takes more plugins, and those plugins mix the commit standard up with their own commit types. Changing a type means patching plugin source.
