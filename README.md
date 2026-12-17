@@ -27,11 +27,25 @@ It follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/
 - Publish to the package registry
 - Run your own command with the new version in the environment
 
-**Conventional Commits and SemVer.** Compliant out of the box, including `!` for breaking changes.
+## Features
 
-**Safe and reliable.** Automatic rollback when a step fails. Configuration is validated. The test suite is thorough.
+### **✅ Conventional Commit & SemVer Compliant**
 
-**Fast and lightweight.** Few dependencies, concurrent work, and no separate release service to install. Built for GitHub Actions and npm. Other platforms use the same `--run` hook.
+- 100% compliant with Conventional Commits and SemVer out of the box, including "!" for breaking changes
+
+### **🔒 Safe & Reliable**
+
+- Automatic rollback on failure
+- No confusing configuration files or complex setup
+- Configuration validation and error handling
+- Excellent test coverage
+
+### **🚀 Fast & Lightweight**
+
+- Minimal dependencies and fast, concurrent execution
+- Written in TypeScript with comprehensive test coverage
+- No need to install or configure a separate CI/CD system
+- Less broken builds and more time to focus on your code!
 
 ## Quick start
 
